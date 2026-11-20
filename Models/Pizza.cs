@@ -13,8 +13,9 @@ public class Pizza
     [Display(Name = "Név")]
     public string Name { get; set; } = "";
 
+    [Required(ErrorMessage = "A feltétek megadása kötelező.")]
     [StringLength(300, ErrorMessage = "A leírás legfeljebb 300 karakter lehet.")]
-    [Display(Name = "Leírás")]
+    [Display(Name = "Leírás (feltétek)")]
     public string Description { get; set; } = "";
 
     // Egész forintban tároljuk: a forintnak nincs fillére, és az SQLite a tizedes

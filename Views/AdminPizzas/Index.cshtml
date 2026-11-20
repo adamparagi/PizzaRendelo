@@ -1,0 +1,59 @@
+@model List<Pizza>
+@{
+    ViewData["Title"] = "Pizzák kezelése";
+    var huCulture = System.Globalization.CultureInfo.GetCultureInfo("hu-HU");
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0">Pizzák kezelése</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Új pizza</a>
+</div>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success" role="alert">@message</div>
+}
+
+@* Telefonon a táblázat vízszintesen görgethető, nem lóg ki az oldalból. *@
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Név</th>
+                <th class="text-end">Ár</th>
+                <th>Állapot</th>
+                <th class="text-end">Műveletek</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pizza in Model)
+            {
+                <tr class="@(pizza.IsAvailable ? "" : "text-muted")">
+                    <td>
+                        <div class="fw-semibold">@pizza.Name</div>
+                        <div class="small text-muted">@pizza.Description</div>
+                    </td>
+                    <td class="text-end text-nowrap">@pizza.Price.ToString("N0", huCulture) Ft</td>
+                    <td>
+                        @if (pizza.IsAvailable)
+                        {
+                            <span class="badge text-bg-success">Rendelhető</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Nem rendelhető</span>
+                        }
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@pizza.Id" class="btn btn-sm btn-outline-primary">Szerkesztés</a>
+                        <form asp-action="ToggleAvailability" asp-route-id="@pizza.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                @(pizza.IsAvailable ? "Levétel az étlapról" : "Vissza az étlapra")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

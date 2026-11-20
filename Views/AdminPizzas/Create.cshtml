@@ -1,0 +1,21 @@
+@model Pizza
+@{
+    ViewData["Title"] = "Új pizza";
+}
+
+<h1 class="mb-4">Új pizza</h1>
+
+<div class="row">
+    <div class="col-12 col-md-8 col-lg-6">
+        @* A form tag helper automatikusan beteszi a CSRF elleni rejtett tokent. *@
+        <form asp-action="Create" method="post">
+            <partial name="_PizzaForm" model="Model" />
+            <button type="submit" class="btn btn-primary">Mentés</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Mégse</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
