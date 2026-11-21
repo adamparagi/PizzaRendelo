@@ -26,6 +26,15 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Menu" asp-action="Index">Étlap</a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Orders" asp-action="Create">Rendelés</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Orders" asp-action="Mine">Rendeléseim</a>
+                            </li>
+                        }
                         @* A menüpont elrejtése csak kényelem, a valódi védelem a controlleren lévő [Authorize]. *@
                         @if (User.IsInRole(PizzaRendelo.Data.Roles.Admin))
                         {
@@ -41,6 +50,7 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            <partial name="_StatusMessages" />
             @RenderBody()
         </main>
     </div>

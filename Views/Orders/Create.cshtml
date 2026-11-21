@@ -1,0 +1,95 @@
+@model OrderFormViewModel
+@{
+    ViewData["Title"] = "Rendelés";
+    var hu = System.Globalization.CultureInfo.GetCultureInfo("hu-HU");
+    var hasFormErrors = ViewData.ModelState[string.Empty]?.Errors.Count > 0;
+}
+
+<h1 class="mb-4">Rendelés</h1>
+
+<form asp-action="Create" method="post" id="order-form">
+    @if (hasFormErrors)
+    {
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+    }
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-7">
+            <h2 class="h5 mb-3">1. Válaszd ki a pizzákat</h2>
+            <div class="list-group">
+                @for (var i = 0; i < Model.Lines.Count; i++)
+                {
+                    var line = Model.Lines[i];
+                    <div class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                        <div>
+                            <div class="fw-semibold">@line.Name</div>
+                            <div class="small text-muted">@line.Description</div>
+                            <div class="small">@line.Price.ToString("N0", hu) Ft</div>
+                        </div>
+                        @* Csak az azonosító és a darabszám megy vissza a szerverre, az ár nem. *@
+                        <input type="hidden" name="Lines[@i].PizzaId" value="@line.PizzaId" />
+                        <input type="number" name="Lines[@i].Quantity" value="@line.Quantity"
+                               min="0" max="20" step="1" inputmode="numeric"
+                               class="form-control qty flex-shrink-0" style="width: 5.5rem"
+                               data-price="@line.Price" aria-label="@line.Name darabszám" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <h2 class="h5 mb-3">2. Szállítási adatok</h2>
+
+            <div class="mb-3">
+                <label asp-for="CustomerName" class="form-label"></label>
+                <input asp-for="CustomerName" class="form-control" autocomplete="name" />
+                <span asp-validation-for="CustomerName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label"></label>
+                <textarea asp-for="Address" class="form-control" rows="2" autocomplete="street-address"></textarea>
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label"></label>
+                <input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Note" class="form-label"></label>
+                <textarea asp-for="Note" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Note" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-3">
+                <span class="fs-5">Végösszeg:</span>
+                <span class="fs-4 fw-bold"><span id="order-total">0</span> Ft</span>
+            </div>
+            <p class="small text-muted">Fizetés átvételkor, készpénzzel vagy kártyával.</p>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Rendelés leadása</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Csak tájékoztató végösszeg a böngészőben. A valódi összeget a szerver számolja
+        // az adatbázisban lévő árakból, ezt az értéket semmire nem használja.
+        (function () {
+            const inputs = document.querySelectorAll('#order-form .qty');
+            const totalEl = document.getElementById('order-total');
+            const fmt = new Intl.NumberFormat('hu-HU');
+            function update() {
+                let total = 0;
+                inputs.forEach(function (input) {
+                    const qty = parseInt(input.value, 10);
+                    if (qty > 0) total += qty * Number(input.dataset.price);
+                });
+                totalEl.textContent = fmt.format(total);
+            }
+            inputs.forEach(function (input) { input.addEventListener('input', update); });
+            update();
+        })();
+    </script>
+}

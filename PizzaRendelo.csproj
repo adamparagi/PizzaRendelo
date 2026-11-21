@@ -4,6 +4,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Ne készüljön külön PizzaRendelo.exe: a Windows alkalmazásvezérlése (Smart App Control)
+         letiltotta a saját fordítású, aláíratlan exe-t. Így a program a Microsoft által aláírt
+         dotnet.exe-n keresztül indul, a Windows védelmét pedig nem kell kikapcsolni. -->
+    <UseAppHost>false</UseAppHost>
     <UserSecretsId>aspnet-PizzaRendelo-5b49262d-338e-4f9f-94dc-b10858b3e4f4</UserSecretsId>
   </PropertyGroup>
 
