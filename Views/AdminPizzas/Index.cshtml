@@ -9,11 +9,6 @@
     <a asp-action="Create" class="btn btn-primary">+ Új pizza</a>
 </div>
 
-@if (TempData["Message"] is string message)
-{
-    <div class="alert alert-success" role="alert">@message</div>
-}
-
 @* Telefonon a táblázat vízszintesen görgethető, nem lóg ki az oldalból. *@
 <div class="table-responsive">
     <table class="table align-middle">

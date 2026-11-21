@@ -6,7 +6,11 @@
     var huCulture = System.Globalization.CultureInfo.GetCultureInfo("hu-HU");
 }
 
-<h1 class="mb-4">Étlap</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0">Étlap</h1>
+    @* Belépés nélkül is látszik: a gombra kattintva a rendszer előbb a belépés oldalra visz. *@
+    <a asp-controller="Orders" asp-action="Create" class="btn btn-primary">Rendelés leadása</a>
+</div>
 
 @if (Model.Count == 0)
 {
