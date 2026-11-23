@@ -1,0 +1,20 @@
+@model AdminOrderActionsModel
+@* Az admin gombjai egy rendeléshez. Mindkettő POST űrlap tokennel (CSRF védelem),
+   mert állapotot változtatnak. A gombok csak akkor látszanak, ha a művelet megengedett,
+   de a szerver ettől függetlenül újra ellenőrzi a szabályt. *@
+<div class="d-flex flex-wrap gap-2">
+    @if (Model.Order.NextStatus is OrderStatus next)
+    {
+        <form asp-controller="AdminOrders" asp-action="Advance" asp-route-id="@Model.Order.Id" method="post">
+            <input type="hidden" name="returnTo" value="@Model.ReturnTo" />
+            <button type="submit" class="btn btn-sm btn-success">Tovább: @next.ToDisplayName()</button>
+        </form>
+    }
+    @if (Model.Order.CanCancel)
+    {
+        <form asp-controller="AdminOrders" asp-action="Reject" asp-route-id="@Model.Order.Id" method="post">
+            <input type="hidden" name="returnTo" value="@Model.ReturnTo" />
+            <button type="submit" class="btn btn-sm btn-outline-danger">Elutasítás</button>
+        </form>
+    }
+</div>

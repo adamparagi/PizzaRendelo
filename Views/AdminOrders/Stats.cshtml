@@ -1,0 +1,84 @@
+@model AdminStatsViewModel
+@{
+    ViewData["Title"] = "Statisztika";
+    var hu = System.Globalization.CultureInfo.GetCultureInfo("hu-HU");
+    var maxQuantity = Model.TopPizzas.Count > 0 ? Model.TopPizzas.Max(p => p.Quantity) : 1;
+}
+
+<h1 class="mb-4">Statisztika</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="small text-muted">Mai rendelések</div>
+            <div class="fs-3 fw-bold">@Model.TodayOrderCount</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="small text-muted">Mai bevétel</div>
+            <div class="fs-3 fw-bold">@Model.TodayRevenue.ToString("N0", hu) Ft</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="small text-muted">Folyamatban</div>
+            <div class="fs-3 fw-bold">@Model.ActiveOrderCount</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="small text-muted">Összes bevétel</div>
+            <div class="fs-3 fw-bold">@Model.TotalRevenue.ToString("N0", hu) Ft</div>
+        </div></div>
+    </div>
+</div>
+<p class="small text-muted">A lemondott rendelések nem számítanak bele a bevételbe.</p>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <h2 class="h5">Legnépszerűbb pizzák</h2>
+        @if (Model.TopPizzas.Count == 0)
+        {
+            <p class="text-muted">Még nincs adat.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr><th>Pizza</th><th style="width: 40%"></th><th class="text-end">Darab</th><th class="text-end">Bevétel</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pizza in Model.TopPizzas)
+                        {
+                            var width = (int)Math.Round(100.0 * pizza.Quantity / maxQuantity);
+                            <tr>
+                                <td>@pizza.Name</td>
+                                <td>
+                                    <div class="progress" role="progressbar" aria-label="@pizza.Name aránya" aria-valuenow="@width" aria-valuemin="0" aria-valuemax="100" style="height: .6rem">
+                                        <div class="progress-bar" style="width: @width%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end">@pizza.Quantity</td>
+                                <td class="text-end text-nowrap">@pizza.Revenue.ToString("N0", hu) Ft</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <div class="col-12 col-lg-5">
+        <h2 class="h5">Rendelések állapot szerint</h2>
+        <ul class="list-group">
+            @foreach (var status in Enum.GetValues<OrderStatus>())
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <partial name="_OrderStatusBadge" model="status" />
+                    <span class="fw-semibold">@Model.StatusCounts.GetValueOrDefault(status)</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
