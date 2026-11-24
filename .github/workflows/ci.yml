@@ -1,0 +1,27 @@
+# Automatikus ellenőrzés (CI): minden feltöltésnél és Pull Requestnél a GitHub egy tiszta
+# gépen lefordítja a projektet és lefuttatja a teszteket. Ha valami elromlik, a Pull Request
+# mellett piros X jelenik meg, így hibás kód nem kerülhet észrevétlenül a main ágra.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kód letöltése
+        uses: actions/checkout@v4
+
+      - name: .NET telepítése
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Fordítás
+        run: dotnet build PizzaRendelo.csproj
+
+      - name: Tesztek futtatása
+        run: dotnet test PizzaRendelo.Tests/PizzaRendelo.Tests.csproj
