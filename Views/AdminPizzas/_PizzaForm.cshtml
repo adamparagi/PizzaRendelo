@@ -20,6 +20,22 @@
     <span asp-validation-for="Price" class="text-danger"></span>
 </div>
 
+@{
+    var images = ViewData["Images"] as List<string> ?? new List<string>();
+}
+<div class="mb-3">
+    <label asp-for="ImageFileName" class="form-label"></label>
+    <select asp-for="ImageFileName" class="form-select">
+        <option value="">(nincs kép, általános rajz)</option>
+        @foreach (var image in images)
+        {
+            <option value="@image">@image</option>
+        }
+    </select>
+    <div class="form-text">Új képet a <code>wwwroot/images/pizzas</code> mappába másolva lehet hozzáadni.</div>
+    <span asp-validation-for="ImageFileName" class="text-danger"></span>
+</div>
+
 <div class="form-check mb-3">
     <input asp-for="IsAvailable" class="form-check-input" />
     <label asp-for="IsAvailable" class="form-check-label"></label>

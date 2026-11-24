@@ -189,6 +189,7 @@ public class OrdersController(ApplicationDbContext db, UserManager<IdentityUser>
             Name = p.Name,
             Description = p.Description,
             Price = p.Price,
+            ImagePath = p.ImagePath,
             Quantity = quantities.GetValueOrDefault(p.Id)
         }).ToList();
     }

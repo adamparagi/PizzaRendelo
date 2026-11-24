@@ -300,6 +300,10 @@ namespace PizzaRendelo.Data.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ImageFileName")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("INTEGER");
 
@@ -319,7 +323,8 @@ namespace PizzaRendelo.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Description = "Paradicsomszósz, mozzarella, friss bazsalikom",
+                            Description = "Paradicsomszósz, mozzarella, oregánó",
+                            ImageFileName = "margherita.jpg",
                             IsAvailable = true,
                             Name = "Margherita",
                             Price = 2490
@@ -327,23 +332,26 @@ namespace PizzaRendelo.Data.Migrations
                         new
                         {
                             Id = 2,
-                            Description = "Paradicsomszósz, mozzarella, főtt sonka",
+                            Description = "Paradicsomszósz, mozzarella, sonka, gomba",
+                            ImageFileName = "prosciutto-funghi.jpg",
                             IsAvailable = true,
-                            Name = "Sonkás",
-                            Price = 2790
+                            Name = "Prosciutto Funghi",
+                            Price = 2990
                         },
                         new
                         {
                             Id = 3,
-                            Description = "Paradicsomszósz, mozzarella, sonka, gomba, kukorica",
+                            Description = "BBQ szósz, mozzarella, színes kaliforniai paprika, lilahagyma",
+                            ImageFileName = "texas-bbq.jpg",
                             IsAvailable = true,
-                            Name = "Songoku",
-                            Price = 2990
+                            Name = "Texas BBQ",
+                            Price = 3390
                         },
                         new
                         {
                             Id = 4,
                             Description = "Paradicsomszósz, mozzarella, sonka, ananász",
+                            ImageFileName = "hawaii.jpg",
                             IsAvailable = true,
                             Name = "Hawaii",
                             Price = 2990
@@ -352,6 +360,7 @@ namespace PizzaRendelo.Data.Migrations
                         {
                             Id = 5,
                             Description = "Paradicsomszósz, mozzarella, csípős pepperoni szalámi",
+                            ImageFileName = "pepperoni.jpg",
                             IsAvailable = true,
                             Name = "Pepperoni",
                             Price = 3190
@@ -359,10 +368,11 @@ namespace PizzaRendelo.Data.Migrations
                         new
                         {
                             Id = 6,
-                            Description = "Tejfölös alap, mozzarella, trappista, gorgonzola, parmezán",
+                            Description = "Paradicsomszósz, mozzarella, gomba, kaliforniai paprika, lilahagyma, fekete olívabogyó",
+                            ImageFileName = "vegetarianus.jpg",
                             IsAvailable = true,
-                            Name = "Négysajtos",
-                            Price = 3290
+                            Name = "Vegetáriánus",
+                            Price = 2890
                         });
                 });
 

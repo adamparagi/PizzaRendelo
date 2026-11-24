@@ -41,4 +41,5 @@ public class OrderLineInput
     [BindNever] public string Name { get; set; } = "";
     [BindNever] public string Description { get; set; } = "";
     [BindNever] public int Price { get; set; }
+    [BindNever] public string ImagePath { get; set; } = "";
 }
