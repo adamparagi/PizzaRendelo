@@ -23,7 +23,8 @@ else
         @foreach (var pizza in Model)
         {
             <div class="col-12 col-sm-6 col-lg-4">
-                <div class="card h-100 shadow-sm">
+                <div class="card h-100 shadow-sm overflow-hidden">
+                    <img src="@pizza.ImagePath" class="card-img-top pizza-img" alt="@pizza.Name pizza" loading="lazy" width="300" height="261" />
                     <div class="card-body d-flex flex-column">
                         <h2 class="h5 card-title">@pizza.Name</h2>
                         <p class="card-text text-muted flex-grow-1">@pizza.Description</p>

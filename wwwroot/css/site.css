@@ -29,3 +29,18 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Pizza képek: egységes arány, a kép torzítás nélkül kitölti a helyét. */
+.pizza-img {
+  aspect-ratio: 300 / 261;
+  object-fit: cover;
+  background: #1d1d1d;
+}
+
+.pizza-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #1d1d1d;
+}

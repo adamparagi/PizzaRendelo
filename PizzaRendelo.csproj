@@ -11,6 +11,16 @@
     <UserSecretsId>aspnet-PizzaRendelo-5b49262d-338e-4f9f-94dc-b10858b3e4f4</UserSecretsId>
   </PropertyGroup>
 
+  <!-- A tesztprojekt a webes projekt mappáján belül van, ezért a fájljait ki kell zárni,
+       különben a webes projekt is megpróbálná lefordítani őket. -->
+  <ItemGroup>
+    <Compile Remove="PizzaRendelo.Tests\**" />
+    <Content Remove="PizzaRendelo.Tests\**" />
+    <EmbeddedResource Remove="PizzaRendelo.Tests\**" />
+    <None Remove="PizzaRendelo.Tests\**" />
+    <None Remove="img\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <None Update="app.db" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>

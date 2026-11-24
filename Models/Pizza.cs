@@ -28,4 +28,15 @@ public class Pizza
     // a múltbeli rendelések tételei elveszítenék, melyik pizzára vonatkoztak.
     [Display(Name = "Rendelhető")]
     public bool IsAvailable { get; set; } = true;
+
+    // A kép fájlneve a wwwroot/images/pizzas mappában. Nem kötelező: kép nélkül
+    // egy általános pizza rajz jelenik meg, így egy új pizza sosem néz ki hibásan.
+    [StringLength(100)]
+    [Display(Name = "Kép")]
+    public string? ImageFileName { get; set; }
+
+    // A böngészőnek szóló útvonal. Nincs settere, ezért nem lesz belőle adatbázis oszlop.
+    public string ImagePath => string.IsNullOrEmpty(ImageFileName)
+        ? "/images/pizzas/placeholder.svg"
+        : $"/images/pizzas/{ImageFileName}";
 }
