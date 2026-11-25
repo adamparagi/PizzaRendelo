@@ -1,36 +1,209 @@
+/* PizzaRendelő arculat. A színek egy helyen vannak, minden oldal ezeket használja. */
+:root {
+  --pr-tomato: #c3261c;        /* paradicsom: gombok, linkek, kiemelés */
+  --pr-tomato-dark: #96190f;   /* paradicsom sötét: rámutatás, lenyomás */
+  --pr-kraft: #d8bc8f;         /* pizzásdoboz karton: a főoldal fedele, keretek */
+  --pr-kraft-light: #efe2ca;   /* halvány karton: finom vonalak */
+  --pr-charcoal: #2a231d;      /* kemence szén: szöveg */
+  --pr-basil: #2e6b3b;         /* bazsalikom: sikeres, kész állapot */
+
+  --pr-font-sign: "Alfa Slab One", "Rockwell", Georgia, serif;
+  --pr-font-text: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* A Bootstrap saját változóit a fenti színekre állítjuk, így minden komponens követi. */
+  --bs-body-font-family: var(--pr-font-text);
+  --bs-body-color: var(--pr-charcoal);
+  --bs-primary-rgb: 195, 38, 28;
+  --bs-success-rgb: 46, 107, 59;
+  --bs-link-color-rgb: 150, 25, 15;
+  --bs-link-hover-color-rgb: 195, 38, 28;
+}
+
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
+  font-size: 15px;
   position: relative;
   min-height: 100%;
 }
 
+@media (min-width: 768px) {
+  html {
+    font-size: 17px;
+  }
+}
+
 body {
   margin-bottom: 60px;
+  line-height: 1.55;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Címek: pizzériás cégtábla betű. Csak a nagy címeken, a kis kártyacímek a szövegbetűt kapják. */
+h1, .h1, .slab {
+  font-family: var(--pr-font-sign);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.h5, .h6, h3, h4, h5, h6 {
+  font-weight: 700;
 }
 
-/* Pizza képek: egységes arány, a kép torzítás nélkül kitölti a helyét. */
+/* Gombok a paradicsom színben */
+.btn-primary {
+  --bs-btn-bg: var(--pr-tomato);
+  --bs-btn-border-color: var(--pr-tomato);
+  --bs-btn-hover-bg: var(--pr-tomato-dark);
+  --bs-btn-hover-border-color: var(--pr-tomato-dark);
+  --bs-btn-active-bg: #7d140c;
+  --bs-btn-active-border-color: #7d140c;
+  --bs-btn-disabled-bg: var(--pr-tomato);
+  --bs-btn-disabled-border-color: var(--pr-tomato);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--pr-tomato);
+  --bs-btn-border-color: var(--pr-tomato);
+  --bs-btn-hover-bg: var(--pr-tomato);
+  --bs-btn-hover-border-color: var(--pr-tomato);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--pr-tomato-dark);
+  --bs-btn-active-border-color: var(--pr-tomato-dark);
+  --bs-btn-active-color: #fff;
+}
+
+.btn-success {
+  --bs-btn-bg: var(--pr-basil);
+  --bs-btn-border-color: var(--pr-basil);
+  --bs-btn-hover-bg: #23542e;
+  --bs-btn-hover-border-color: #23542e;
+  --bs-btn-active-bg: #1b4123;
+  --bs-btn-active-border-color: #1b4123;
+}
+
+/* Jól látható billentyűzetes fókusz minden kattintható elemen */
+.btn:focus-visible, .nav-link:focus-visible, .form-control:focus, .form-select:focus,
+.form-check-input:focus, a:focus-visible, .list-group-item-action:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.3rem rgba(195, 38, 28, 0.55);
+}
+
+/* Fejléc: a márkanév cégtábla betűvel, alatta karton színű csík */
+.navbar {
+  border-bottom: 3px solid var(--pr-kraft) !important;
+  box-shadow: none !important;
+}
+
+.navbar-brand {
+  font-family: var(--pr-font-sign);
+  font-size: 1.45rem;
+  color: var(--pr-tomato) !important;
+}
+
+/* Kártyák: vékony karton keret árnyék helyett */
+.card {
+  --bs-card-border-color: var(--pr-kraft-light);
+  --bs-card-border-radius: 0.9rem;
+  --bs-card-inner-border-radius: 0.9rem;
+}
+
+/* ───── Főoldal ───── */
+
+.hero {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  background: var(--pr-kraft);
+  border-radius: 1.5rem;
+  padding: 2.25rem 1.5rem;
+  margin: 0.5rem 0 2.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1.25fr 1fr;
+    padding: 3.5rem 3.25rem;
+  }
+}
+
+.hero-title {
+  font-family: var(--pr-font-sign);
+  font-size: clamp(2.3rem, 6vw, 3.9rem);
+  line-height: 1.04;
+  max-width: 13ch;
+  margin-bottom: 1rem;
+}
+
+.hero-lead {
+  font-size: 1.2rem;
+  max-width: 36ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-pizza {
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  /* A fotó saját arányában, ovális kivágással: a pizza a pala tálcán marad, mintha az asztalon lenne. */
+  aspect-ratio: 300 / 261;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 18px 40px rgba(42, 35, 29, 0.35);
+  /* Az oldal egyetlen mozgása: a pizza betöltéskor egyszer "beperdül" az asztalra. */
+  animation: pr-pizza-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pr-pizza-in {
+  from {
+    opacity: 0;
+    transform: rotate(-80deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Aki a rendszerében kikapcsolta az animációkat, annak nem mozog semmi. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-pizza {
+    animation: none;
+  }
+}
+
+.perks {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .perks {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.perk {
+  border-top: 3px solid var(--pr-tomato);
+  padding-top: 0.75rem;
+}
+
+.perk h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.perk p {
+  margin: 0;
+  color: #6b6056;
+}
+
+/* ───── Pizza képek ───── */
+
+/* Egységes arány, a kép torzítás nélkül kitölti a helyét. */
 .pizza-img {
   aspect-ratio: 300 / 261;
   object-fit: cover;

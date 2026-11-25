@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - PizzaRendelő</title>
     <script type="importmap"></script>
+    @* A betűtípusok a projektből töltődnek (wwwroot/fonts), nem külső szerverről: internet nélkül is működik. *@
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/PizzaRendelo.styles.css" asp-append-version="true" />
@@ -62,7 +64,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 PizzaRendelő · <a asp-area="" asp-controller="Home" asp-action="Privacy">Adatvédelem</a>
+            &copy; 2026 PizzaRendelő, egyetemi mintaprojekt. <a asp-area="" asp-controller="Home" asp-action="Privacy">Adatvédelem</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
