@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - PizzaRendelő</title>
+    @* Böngészőfül ikon: a modern böngészők az SVG-t, a régebbiek az .ico-t használják,
+       a telefonok kezdőképernyőre mentéskor az apple-touch-icon képet. *@
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
+    <meta name="theme-color" content="#c3261c" />
     <script type="importmap"></script>
     @* A betűtípusok a projektből töltődnek (wwwroot/fonts), nem külső szerverről: internet nélkül is működik. *@
     <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
